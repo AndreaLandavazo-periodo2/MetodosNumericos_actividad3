@@ -1,0 +1,47 @@
+## metodo de biseccion 
+
+##funcion
+f =function(x) x**3 - 2*x
+
+plot(f, 0, 3,
+     lwd = 1,
+     main = "Grafico de f(x)",
+     col = "red",
+     xlab = "x",
+     ylab = "y",
+     axes = TRUE,
+     n = 1000
+)
+
+biseccion = function(a, b, delt = 0.000001, n = 100){
+
+  if(f(a) * f(b) >= 0){
+    stop("el intervalo no cumple ")
+  }
+  
+  cat("Iter   a        b        c        f(c)      error\n")
+  
+  for(i in 1:n){
+    
+    c = (a + b)/2
+    error = abs(b - a)/2
+    
+    cat(i, "  ", a, "  ", b, "  ", c, "  ", f(c), "  ", error, "\n")
+    
+    if(abs(f(c)) < delt || error < delt){
+      cat("la solucion converge en", i, "iteracion. raiz", c, "\n")
+      return(c)
+    }
+    
+    if(f(a)*f(c) < 0){
+      b = c
+    } else {
+      a = c
+    }
+  }
+  
+  cat("Se alcanzo el maximo de iteraciones\n")
+}
+biseccion(1,2, delt = 0.000001, n=100)
+
+
